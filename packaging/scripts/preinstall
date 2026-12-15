@@ -1,0 +1,9 @@
+#!/bin/bash
+# Replace whatever is already installed. Same-version installs were being
+# saved beside the app under a time-stamped name.
+killall "iMSG Cleaner" >/dev/null 2>&1 || true
+sleep 1
+find /Applications -maxdepth 1 -name 'iMSG Cleaner*.app' -exec rm -rf {} +
+pkgutil --forget com.netcore.imsgcleaner.pkg >/dev/null 2>&1 || true
+pkgutil --forget com.netcore.imsgcleaner.owner.pkg >/dev/null 2>&1 || true
+exit 0
